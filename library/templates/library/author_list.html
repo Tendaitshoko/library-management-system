@@ -1,0 +1,12 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<h2>All Authors</h2>
+<div class="author_list">
+    {% for author in authors %}
+        <h3><a href="#">{{author.fname}} {{author.lname}}</a></h3>
+    {% empty %}
+        <p>No Authors available</p>
+    {% endfor %}
+
+</div>
+{% endblock %}

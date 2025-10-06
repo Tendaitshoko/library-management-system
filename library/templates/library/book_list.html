@@ -1,0 +1,17 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<h2>All Books</h2>
+<div class="book_list">
+    {% for book in books %}
+        <h3><a href="{% url 'book_detail' book.id %}">{{book.tittle}}</a></h3>
+        {% if book.available %}
+            Available
+        {% else %}
+            Checked out
+    {% endif %}
+    {% empty %}
+        <p>No Books available</p>
+    {% endfor %}
+
+</div>
+{% endblock %}
